@@ -1,10 +1,11 @@
 import { Text, View } from "react-native";
+import { ExpenseSummaryProps } from "../types/types";
 
 
-export default function ExpenseSummary({periodName, expenses}:any){
+export default function ExpenseSummary({periodName, expenses}:ExpenseSummaryProps){
 
-    const expensesSum = expenses.reduce((sum: number, expense: number) => {
-        return sum + expenses.amount
+    const expensesSum = expenses.reduce((sum: number, expense) => {
+        return sum + expense.amount;
     }, 0);
 
     return <View>
